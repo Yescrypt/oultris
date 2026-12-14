@@ -1,7 +1,9 @@
-import { ArrowUpRight, Github, Linkedin, Mail, MapPin } from 'lucide-react'
+import { ArrowUpRight, Github, Linkedin, Mail, MapPin, Send } from 'lucide-react'
+import { email, gmailUrl, telegramHandle, telegramUrl } from '../content/contactLinks'
 
 const links = [
-  { icon: Mail, label: 'Email', value: 'k.oultris@gmail.com', href: 'mailto:k.oultris@gmail.com' },
+  { icon: Mail, label: 'Gmail', value: email, href: gmailUrl },
+  { icon: Send, label: 'Telegram', value: telegramHandle, href: telegramUrl },
   { icon: Github, label: 'GitHub', value: 'github.com/Yescrypt', href: 'https://github.com/Yescrypt' },
   { icon: Linkedin, label: 'LinkedIn', value: 'linkedin.com/in/oultris', href: 'https://www.linkedin.com/in/oultris' },
 ]

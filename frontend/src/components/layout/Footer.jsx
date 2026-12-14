@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import Brand from '../common/Brand'
+import { gmailUrl, telegramUrl } from '../../content/contactLinks'
 
 export default function Footer() {
   return (
@@ -10,7 +11,8 @@ export default function Footer() {
         <div className="flex flex-wrap gap-4 font-sans text-sm text-gray-300">
           <Link to="/resume" className="hover:text-cream">CV</Link>
           <Link to="/contact" className="hover:text-cream">Aloqa</Link>
-          <a href="mailto:k.oultris@gmail.com" className="hover:text-cream">Email</a>
+          <a href={gmailUrl} className="hover:text-cream">Gmail</a>
+          <a href={telegramUrl} className="hover:text-cream">Telegram</a>
         </div>
       </div>
     </footer>
