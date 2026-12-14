@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+  body {
+    background-color: #080c10;
+    color: #EDE4C2;
+    font-family: 'JetBrains Mono', monospace;
+    min-height: 100vh;
+  }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: #080c10; }
+  ::-webkit-scrollbar-thumb { background: #254F22; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #3a7335; }
+  ::selection { background: rgba(37,79,34,0.4); color: #EDE4C2; }
+  :focus-visible { outline: 2px solid #254F22; outline-offset: 3px; border-radius: 4px; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-primary hover:bg-primary-light
+           text-cream font-mono text-sm font-medium px-5 py-2.5 rounded-lg
+           transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-outline {
+    @apply inline-flex items-center gap-2 border border-gray-700 hover:border-primary/60
+           text-gray-400 hover:text-cream font-mono text-sm px-5 py-2.5 rounded-lg
+           transition-all duration-200;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 text-gray-500 hover:text-cream
+           font-mono text-sm px-3 py-1.5 rounded-lg transition-colors hover:bg-white/5;
+  }
+  .input-field {
+    @apply w-full bg-dark border border-gray-800 focus:border-primary/50
+           rounded-lg px-4 py-3 text-cream text-sm font-mono
+           outline-none transition-all placeholder:text-gray-700;
+  }
+  .card {
+    @apply bg-dark border border-gray-800/80 rounded-xl hover:border-primary/25 transition-all duration-300;
+  }
+  .badge {
+    @apply inline-flex items-center text-xs font-mono px-2.5 py-0.5 rounded-full
+           bg-primary/10 text-primary border border-primary/20;
+  }
+  .badge-orange {
+    @apply inline-flex items-center text-xs font-mono px-2.5 py-0.5 rounded-full
+           bg-accent-orange/10 text-accent-orange border border-accent-orange/20;
+  }
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold text-cream;
+  }
+  .code-block {
+    @apply bg-darker border border-primary/20 rounded-xl p-4 font-mono text-sm text-green-400 overflow-x-auto;
+  }
+  .skeleton {
+    @apply rounded-lg;
+    background: linear-gradient(90deg, rgba(37,79,34,0.04) 25%, rgba(37,79,34,0.10) 50%, rgba(37,79,34,0.04) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.6s infinite;
+  }
+  .terminal {
+    @apply bg-dark border border-primary/20 rounded-xl overflow-hidden;
+  }
+  .terminal-header {
+    @apply flex items-center gap-1.5 px-4 py-3 bg-darker border-b border-gray-800;
+  }
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.animate-float { animation: float 5s ease-in-out infinite; }
+.animate-blink { animation: blink 1s step-end infinite; }
+
+/* Article content */
+.article-content { font-family: 'JetBrains Mono', monospace; color: #c8c4b8; line-height: 1.9; }
+.article-content h2 { font-size: 1.4rem; font-weight: 700; color: #EDE4C2; margin: 2.5rem 0 0.75rem; padding-bottom: 0.5rem; border-bottom: 1px solid rgba(37,79,34,0.2); }
+.article-content h3 { font-size: 1.15rem; font-weight: 600; color: #EDE4C2; margin: 2rem 0 0.5rem; }
+.article-content p { margin-bottom: 1.1rem; }
+.article-content a { color: #F5824A; text-decoration: underline; }
+.article-content strong { color: #EDE4C2; }
+.article-content ul { list-style: disc; }
+.article-content ol { list-style: decimal; }
+.article-content ul, .article-content ol { padding-left: 1.5rem; margin-bottom: 1rem; }
+.article-content li { margin-bottom: 0.4rem; }
+.article-content code { background: rgba(37,79,34,0.15); border: 1px solid rgba(37,79,34,0.3); padding: 2px 8px; border-radius: 4px; font-size: 0.82rem; color: #4ade80; }
+.article-content pre { background: #0d1117; border: 1px solid rgba(37,79,34,0.25); border-radius: 12px; padding: 1.25rem; overflow-x: auto; margin: 1.5rem 0; }
+.article-content pre code { background: none; border: none; padding: 0; }
+.article-content blockquote { border-left: 3px solid #F5824A; padding: 0.5rem 1rem; color: #9ca3af; margin: 1.5rem 0; background: rgba(245,130,74,0.05); border-radius: 0 8px 8px 0; }

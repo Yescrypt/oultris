@@ -1,0 +1,22 @@
+# Local settings and credentials
+.env
+.env.*
+*.local
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.sqlite3-*
+/backend/media/
+/backend/staticfiles/
+
+# Frontend and tooling
+node_modules/
+dist/
+dist-ssr/
+.vercel/
+*.log
+.DS_Store

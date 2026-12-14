@@ -1,0 +1,54 @@
+# ===================================
+# YESCRYPT — Backend kutubxonalar
+# ===================================
+
+# Django asosiy framework
+Django>=5.2.20,<5.3
+
+requests
+dnspython
+django-ckeditor-5
+# REST API uchun
+djangorestframework>=3.18.2,<3.19
+
+# JWT token autentifikatsiya
+djangorestframework-simplejwt>=5.5.1,<6
+
+# PostgreSQL bilan ishlash uchun
+psycopg[binary]==3.3.3
+
+
+# Argon2 — parol hashing (eng xavfsiz)
+argon2-cffi==23.1.0
+
+# CORS — Frontend bilan bog'lanish uchun
+django-cors-headers>=4.9,<5
+
+# Rate limiting (brute force himoyasi)
+django-ratelimit==4.1.0
+
+# Environment variables (.env fayl)
+python-decouple==3.8
+
+# Rich text editor (blog uchun)
+django-ckeditor==6.7.0
+
+# Rasm o'lchamini kichraytirish
+Pillow>=13,<14
+
+# Django filter (search, category filter)
+django-filter>=25.2,<27
+
+# UUID primary key — avtomatik
+# (Django ichida bor, qo'shimcha kerak emas)
+
+# Gunicorn — Production server
+gunicorn>=23,<26
+
+# Whitenoise — Static fayllar (production)
+whitenoise>=6.9,<7
+
+# Hosted PostgreSQL, shared cache and persistent uploads
+dj-database-url>=3,<4
+redis>=6,<8
+django-storages[s3]>=1.14.6,<2
