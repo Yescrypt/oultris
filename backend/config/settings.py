@@ -342,8 +342,6 @@ if media_bucket := config('MEDIA_BUCKET', default=''):
             'file_overwrite': False,
         },
     }
-elif IS_VERCEL:
-    raise ImproperlyConfigured('Set MEDIA_BUCKET for persistent uploads on Vercel.')
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'

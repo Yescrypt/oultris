@@ -26,20 +26,38 @@ npm ci
 npm run dev
 ```
 
-## Vercel preview
+## Vercel Services
 
-Bir repodan ikkita Vercel project yarating. Frontend uchun Root Directory `frontend` va Vite preset, backend uchun Root Directory `backend` va Django preset ishlatiladi. Django entrypoint `config.wsgi.application`. Vite routing uchun `frontend/vercel.json` deep linklarni SPA’ga yo‘naltiradi.
+Vercel’da `Yescrypt/oultris` reposini bitta loyiha sifatida import qiling. **Root Directory** uchun `./`, **Application Preset** uchun **Services** ni tanlang. Django `/api/*` so‘rovlarini qabul qiladi. Vite sayt sahifalari, CV va muqovalarni taqdim etadi. Brauzer API’ga shu domenning `/api/v1` manzili orqali murojaat qiladi.
 
-| Project | Environment |
+Deploy bosishdan oldin loyiha Environment Variables bo‘limiga quyidagilarni kiriting.
+
+| Nomi | Qiymati |
 | --- | --- |
-| Backend | `SECRET_KEY`, `DEBUG=False`, `DATABASE_URL`, `REDIS_URL`, `FRONTEND_URL`, `ALLOWED_HOSTS` |
-| Django media xotirasi | `MEDIA_BUCKET`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_S3_REGION_NAME`. S3-compatible storage uchun kerak bo‘lsa `AWS_S3_ENDPOINT_URL` |
-| Frontend | `VITE_API_URL=https://<backend-host>/api/v1` |
+| `SECRET_KEY` | Django uchun maxfiy, yangi kalit. Terminalda `openssl rand -hex 32` bilan yarating. |
+| `DATABASE_URL` | PostgreSQL ulanishi. Masalan, Vercel Marketplace’dan Neon’ni ulang. |
+| `REDIS_URL` | So‘rovlar sonini cheklash uchun Redis ulanishi. Vercel Marketplace’dagi Upstash Redis integratsiyasi bu o‘zgaruvchini qo‘shadi. Qo‘lda kiritsangiz, Redis TLS ulanish manzilini ishlating. |
+| `DEBUG` | `False`. Standart qiymat ham `False`. |
 
-`FRONTEND_URL` frontendning to‘liq HTTPS origin’i. Preview va production uchun mos qiymatlarni belgilang. Qo‘shimcha ruxsat etilgan originlar bo‘lsa, `CORS_ALLOWED_ORIGINS` yoki `CSRF_TRUSTED_ORIGINS` ga vergul bilan ajratib kiriting. `ALLOWED_HOSTS` faqat hostname’lardan iborat. Reverse proxy orqali Vercel’dan tashqarida ishlaganda, proxy kiruvchi header’larni qayta yozishini tekshirib `TRUST_HTTPS_PROXY` va `CLIENT_IP_META_KEY` ni sozlang.
+Production deploy uchun o‘zgaruvchilarni **Production** muhitiga qo‘shing. Preview uchun alohida ulanish qiymatlarini sozlang. Environment qiymatlari o‘zgarsa, yangi deploy ishga tushiring.
 
-Yangi PostgreSQL bazasiga backend sozlamalari bilan `python manage.py migrate` buyrug‘ini qo‘llang. Loyiha yozuvlari migratsiya orqali yaratiladi. Mavjud bazani ko‘chirsangiz, zaxirani alohida bazaga tiklab, `python manage.py migrate --plan` bilan sxema tarixini tekshiring. Bazadagi media yozuvlariga mos fayllarni bucket’ning `media/` prefiksiga nusxalang. Preview’da loyiha ro‘yxati, batafsil sahifalar va `/resume` sahifasidagi PDF’ni sinang.
+Portfolio muqovalari va CV frontend bilan birga joylanadi. Eski bazadan media fayllarni saqlab qolish kerak bo‘lsa, `MEDIA_BUCKET`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` va `AWS_S3_REGION_NAME` ni kiriting hamda tegishli fayllarni bucket’ning `media/` prefiksiga nusxalang. S3-compatible xizmat uchun kerak bo‘lsa `AWS_S3_ENDPOINT_URL` ni kiriting. Vercel deployment hostlari avtomatik olinadi. Boshqa hostname orqali Django’ga murojaat qilinsa, uni `ALLOWED_HOSTS` ga qo‘shing.
 
+### PostgreSQL bazasini tayyorlash
+
+Yangi bazada migratsiyani bir marta ishlating. Sakkizta portfolio yozuvi migratsiyada yaratiladi. Mavjud bazani ko‘chirsangiz, avval zaxirani alohida bazaga tiklab, `manage.py migrate --plan` bilan sxema tarixini tekshiring.
+
+Vercel CLI’da hisobingizga kirib, repozitoriy ildizida loyihani ulang. Quyidagi buyruqlar lokal Python 3.12 orqali migratsiyani Vercel loyihasidagi Production sozlamalari bilan bajaradi. CLI orqali olinmaydigan maxfiy qiymatlarni terminal muhitiga o‘zingiz kiriting.
+
+```sh
+vercel link
+python3.12 -m venv backend/.venv
+backend/.venv/bin/python -m pip install -r backend/requirements.txt
+vercel env run -e production -- backend/.venv/bin/python backend/manage.py migrate --noinput
+```
+
+Ikkala xizmatni lokalda sinash uchun repozitoriy ildizida `vercel dev -L` buyrug‘ini ishga tushiring. Deploydan keyin `/api/v1/projects/`, `/projects/ignorantpro` va `/resume` sahifalarini tekshiring.
+
+- [Vercel Services](https://vercel.com/docs/services)
+- [Vercel Environment Variables](https://vercel.com/docs/environment-variables)
 - [Django on Vercel](https://vercel.com/docs/frameworks/full-stack/django)
-- [Vercel monorepos](https://vercel.com/docs/monorepos)
-- [Django deployment checklist](https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/)
