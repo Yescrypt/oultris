@@ -16,6 +16,10 @@ export default function ResumePage() {
         <p className="mt-3 max-w-xl text-lg leading-relaxed text-gray-300">
           Web va API pentest, full-stack dasturlash va kiberxavfsizlik mentorligi bo‘yicha tajribam.
         </p>
+        <a href="https://oultris-cv.vercel.app/" className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-emerald-300 hover:underline">
+          <img src="/oultris.jpeg" alt="" width="18" height="18" className="rounded" />
+          Oultris <ExternalLink size={13} aria-hidden="true" />
+        </a>
         <div className="mt-8 flex flex-wrap gap-3 border-t border-white/10 pt-6">
           <a href={pdf} target="_blank" rel="noopener" className="btn-primary">
             PDF’ni ochish <ExternalLink size={16} aria-hidden="true" />
